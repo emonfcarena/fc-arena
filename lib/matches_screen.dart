@@ -34,9 +34,10 @@ class _MatchesScreenState extends State<MatchesScreen> {
           .select()
           .order('created_at', ascending: false);
 
-      final List> parsed = List>.from(
-        response as List,
-      );
+      final rows = response as List<dynamic>;
+      final parsed = rows
+          .map((item) => Map<String, dynamic>.from(item as Map))
+          .toList();
 
       if (!mounted) return;
       setState(() {
