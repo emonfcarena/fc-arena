@@ -7,7 +7,8 @@ import 'theme.dart';
 import 'wallet_screen.dart';
 
 const String kSupabaseUrl = 'https://jpbxhxjcxvebiqbeqveg.supabase.co';
-const String kSupabaseAnonKey = 'sb_publishable_XpFrtNxqz9ip_MU6DPofxQ_0exSB1jK';
+const String kSupabaseAnonKey =
+    'sb_publishable_XpFrtNxqz9ip_MU6DPofxQ_0exSB1jK';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,14 +29,7 @@ class FcArenaApp extends StatelessWidget {
     return MaterialApp(
       title: 'FC ARENA',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        brightness: Brightness.dark,
-        scaffoldBackgroundColor: FcArenaColors.cardNavy,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: FcArenaColors.gold,
-          brightness: Brightness.dark,
-        ),
-      ),
+      theme: buildFcArenaTheme(),
       home: const HomeShell(),
     );
   }
@@ -87,4 +81,5 @@ class _HomeShellState extends State<HomeShell> {
         ],
       ),
     );
-  KEY'
+  }
+}
