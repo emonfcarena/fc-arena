@@ -53,7 +53,11 @@ class _WalletScreenState extends State<WalletScreen> {
           .eq('user_id', user.id)
           .order('created_at', ascending: false);
 
-      final parsedRows = List>.from(rows as List);
+      final rawList = rows as List<dynamic>;
+      final parsedRows = rawList
+          .map((item) => Map<String, dynamic>.from(item as Map))
+          .toList();
+
       final rawBalance = profile?['balance'];
       final parsedBalance = rawBalance is num
           ? rawBalance.toDouble()
