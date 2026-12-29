@@ -1,7 +1,7 @@
-
 name: fc_arena
 description: Mobile-first esports tournament app
 publish_to: "none"
+
 version: 1.0.0+1
 
 environment:
@@ -10,11 +10,14 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+
   intl: any
+  supabase_flutter: ^2.8.4
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
   flutter_lints: ^4.0.0
 
 flutter:
