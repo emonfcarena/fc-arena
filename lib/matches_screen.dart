@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -12,7 +13,9 @@ class MatchesScreen extends StatefulWidget {
 
 class _MatchesScreenState extends State<MatchesScreen> {
   final SupabaseClient _supabase = Supabase.instance.client;
-  final List> _matches = [];
+
+  final List<Map<String, dynamic>> _matches = [];
+
   bool _isLoading = true;
   String? _errorMessage;
 
@@ -35,19 +38,23 @@ class _MatchesScreenState extends State<MatchesScreen> {
           .order('created_at', ascending: false);
 
       final rows = response as List<dynamic>;
+
       final parsed = rows
           .map((item) => Map<String, dynamic>.from(item as Map))
           .toList();
 
       if (!mounted) return;
+
       setState(() {
         _matches
           ..clear()
           ..addAll(parsed);
+
         _isLoading = false;
       });
     } catch (e) {
       if (!mounted) return;
+
       setState(() {
         _errorMessage = 'ম্যাচ লোড করা যায়নি: $e';
         _isLoading = false;
@@ -73,7 +80,9 @@ class _MatchesScreenState extends State<MatchesScreen> {
 
   Widget _buildBody() {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(
+        child: CircularProgressIndicator(),
+      );
     }
 
     if (_errorMessage != null) {
@@ -83,7 +92,9 @@ class _MatchesScreenState extends State<MatchesScreen> {
             padding: const EdgeInsets.all(24),
             child: Text(
               _errorMessage!,
-              style: const TextStyle(color: FcArenaColors.textWhite),
+              style: const TextStyle(
+                color: FcArenaColors.textWhite,
+              ),
             ),
           ),
         ],
@@ -97,7 +108,9 @@ class _MatchesScreenState extends State<MatchesScreen> {
             padding: EdgeInsets.all(24),
             child: Text(
               'কোনো ম্যাচ পাওয়া যায়নি।',
-              style: TextStyle(color: FcArenaColors.textMuted),
+              style: TextStyle(
+                color: FcArenaColors.textMuted,
+              ),
             ),
           ),
         ],
@@ -109,8 +122,12 @@ class _MatchesScreenState extends State<MatchesScreen> {
       itemCount: _matches.length,
       itemBuilder: (context, index) {
         final match = _matches[index];
-        final title = (match['title'] ?? 'FC Arena Match').toString();
-        final status = (match['status'] ?? 'Upcoming').toString();
+
+        final title =
+            (match['title'] ?? 'FC Arena Match').toString();
+
+        final status =
+            (match['status'] ?? 'Upcoming').toString();
 
         return Card(
           color: FcArenaColors.cardNavy,
@@ -118,11 +135,15 @@ class _MatchesScreenState extends State<MatchesScreen> {
           child: ListTile(
             title: Text(
               title,
-              style: const TextStyle(color: FcArenaColors.textWhite),
+              style: const TextStyle(
+                color: FcArenaColors.textWhite,
+              ),
             ),
             subtitle: Text(
               status,
-              style: const TextStyle(color: FcArenaColors.textMuted),
+              style: const TextStyle(
+                color: FcArenaColors.textMuted,
+              ),
             ),
           ),
         );
