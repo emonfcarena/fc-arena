@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -12,7 +13,9 @@ class WalletScreen extends StatefulWidget {
 
 class _WalletScreenState extends State<WalletScreen> {
   final SupabaseClient _supabase = Supabase.instance.client;
-  final List> _transactions = [];
+
+  final List<Map<String, dynamic>> _transactions = [];
+
   double _balance = 0.0;
   bool _isLoading = true;
   String? _errorMessage;
@@ -31,8 +34,10 @@ class _WalletScreenState extends State<WalletScreen> {
 
     try {
       final user = _supabase.auth.currentUser;
+
       if (user == null) {
         if (!mounted) return;
+
         setState(() {
           _balance = 0.0;
           _transactions.clear();
@@ -54,25 +59,31 @@ class _WalletScreenState extends State<WalletScreen> {
           .order('created_at', ascending: false);
 
       final rawList = rows as List<dynamic>;
+
       final parsedRows = rawList
           .map((item) => Map<String, dynamic>.from(item as Map))
           .toList();
 
       final rawBalance = profile?['balance'];
+
       final parsedBalance = rawBalance is num
           ? rawBalance.toDouble()
           : double.tryParse(rawBalance?.toString() ?? '') ?? 0.0;
 
       if (!mounted) return;
+
       setState(() {
         _balance = parsedBalance;
+
         _transactions
           ..clear()
           ..addAll(parsedRows);
+
         _isLoading = false;
       });
     } catch (e) {
       if (!mounted) return;
+
       setState(() {
         _errorMessage = 'ওয়ালেট লোড করা যায়নি: $e';
         _isLoading = false;
@@ -103,7 +114,9 @@ class _WalletScreenState extends State<WalletScreen> {
                   children: [
                     const Text(
                       'Current Balance',
-                      style: TextStyle(color: FcArenaColors.textMuted),
+                      style: TextStyle(
+                        color: FcArenaColors.textMuted,
+                      ),
                     ),
                     const SizedBox(height: 6),
                     Text(
@@ -119,6 +132,7 @@ class _WalletScreenState extends State<WalletScreen> {
               ),
             ),
             const SizedBox(height: 14),
+
             if (_isLoading)
               const Center(
                 child: Padding(
@@ -133,7 +147,9 @@ class _WalletScreenState extends State<WalletScreen> {
                   padding: const EdgeInsets.all(16),
                   child: Text(
                     _errorMessage!,
-                    style: const TextStyle(color: FcArenaColors.textWhite),
+                    style: const TextStyle(
+                      color: FcArenaColors.textWhite,
+                    ),
                   ),
                 ),
               )
@@ -144,25 +160,35 @@ class _WalletScreenState extends State<WalletScreen> {
                   padding: EdgeInsets.all(16),
                   child: Text(
                     'কোনো লেনদেন পাওয়া যায়নি।',
-                    style: TextStyle(color: FcArenaColors.textMuted),
+                    style: TextStyle(
+                      color: FcArenaColors.textMuted,
+                    ),
                   ),
                 ),
               )
             else
               ..._transactions.map((tx) {
-                final title = (tx['type'] ?? 'Transaction').toString();
-                final amount = (tx['amount'] ?? '0').toString();
+                final title =
+                    (tx['type'] ?? 'Transaction').toString();
+
+                final amount =
+                    (tx['amount'] ?? '0').toString();
+
                 return Card(
                   color: FcArenaColors.cardNavy,
                   margin: const EdgeInsets.only(bottom: 10),
                   child: ListTile(
                     title: Text(
                       title,
-                      style: const TextStyle(color: FcArenaColors.textWhite),
+                      style: const TextStyle(
+                        color: FcArenaColors.textWhite,
+                      ),
                     ),
                     trailing: Text(
                       amount,
-                      style: const TextStyle(color: FcArenaColors.gold),
+                      style: const TextStyle(
+                        color: FcArenaColors.gold,
+                      ),
                     ),
                   ),
                 );
