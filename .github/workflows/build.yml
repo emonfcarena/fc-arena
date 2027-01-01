@@ -1,3 +1,4 @@
+
 name: Build Android APK
 
 on:
@@ -30,14 +31,43 @@ jobs:
             flutter create --platforms=android .
           fi
 
+      - name: Configure Password Reset Deep Link
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          path = Path("android/app/src/main/AndroidManifest.xml")
+          content = path.read_text()
+
+          intent_filter = """
+                  <intent-filter>
+                      <action android:name="android.intent.action.VIEW" />
+                      <category android:name="android.intent.category.DEFAULT" />
+                      <category android:name="android.intent.category.BROWSABLE" />
+                      <data
+                          android:scheme="fcarena"
+                          android:host="reset-callback" />
+                  </intent-filter>
+          """
+
+          if 'android:scheme="fcarena"' not in content:
+              content = content.replace(
+                  '</activity>',
+                  intent_filter + '\n            </activity>',
+                  1
+              )
+
+          path.write_text(content)
+          print("Password reset Deep Link configured.")
+          PY
+
       - name: Install dependencies
         run: flutter pub get
 
       - name: Build APK
         run: |
-          set -o pipefail
           flutter analyze --no-fatal-infos || true
-          flutter build apk --release 2>&1 | tee build.log | grep -i -E "error:|exception|failure|what went wrong|could not|undefined|missing" | tail -n 40
+          flutter build apk --release
 
       - name: Upload APK
         if: success()
