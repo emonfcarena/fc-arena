@@ -65,6 +65,32 @@ class _AuthScreenState extends State<AuthScreen> {
     }
   }
 
+  Future<void> _resetPassword() async {
+    final email = _emailController.text.trim();
+
+    if (email.isEmpty) {
+      _showMessage('প্রথমে Email Address লিখুন।');
+      return;
+    }
+
+    setState(() => _isLoading = true);
+
+    try {
+      await _supabase.auth.resetPasswordForEmail(email);
+      _showMessage(
+        'Password reset link পাঠানো হয়েছে। Gmail Inbox দেখুন।',
+      );
+    } on AuthException catch (e) {
+      _showMessage(e.message);
+    } catch (e) {
+      _showMessage('সমস্যা হয়েছে: $e');
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
+  }
+
   void _showMessage(String message) {
     if (!mounted) return;
 
@@ -148,7 +174,23 @@ class _AuthScreenState extends State<AuthScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 28),
+
+                if (_isLogin)
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed:
+                          _isLoading ? null : _resetPassword,
+                      child: const Text(
+                        'Forgot Password?',
+                        style: TextStyle(
+                          color: FcArenaColors.gold,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                const SizedBox(height: 18),
                 SizedBox(
                   width: double.infinity,
                   height: 54,
