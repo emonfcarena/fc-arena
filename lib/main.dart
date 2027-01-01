@@ -1,4 +1,6 @@
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -6,6 +8,7 @@ import 'auth_screen.dart';
 import 'admin_screen.dart';
 import 'matches_screen.dart';
 import 'profile_screen.dart';
+import 'reset_password_screen.dart';
 import 'theme.dart';
 import 'wallet_screen.dart';
 
@@ -13,7 +16,7 @@ const String kSupabaseUrl =
     'https://jpbxhxjcxvebiqbeqveg.supabase.co';
 
 const String kSupabaseAnonKey =
-    'sb_publishable_XpFrtNxqz9ip_MU6DPofxQ_0exSB1jK';
+    'sb_publishable_XpFrtNxqz9ip_MU6DPofxqQ_0exSB1jK';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,24 +43,59 @@ class FcArenaApp extends StatelessWidget {
   }
 }
 
-class AuthGate extends StatelessWidget {
+class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
 
   @override
+  State<AuthGate> createState() => _AuthGateState();
+}
+
+class _AuthGateState extends State<AuthGate> {
+  StreamSubscription<AuthState>? _authSubscription;
+  bool _isPasswordRecovery = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _authSubscription = Supabase.instance.client.auth
+        .onAuthStateChange
+        .listen((data) {
+      if (!mounted) return;
+
+      if (data.event == AuthChangeEvent.passwordRecovery) {
+        setState(() {
+          _isPasswordRecovery = true;
+        });
+      } else if (data.event == AuthChangeEvent.userUpdated &&
+          _isPasswordRecovery) {
+        setState(() {
+          _isPasswordRecovery = false;
+        });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _authSubscription?.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return StreamBuilder<AuthState>(
-      stream: Supabase.instance.client.auth.onAuthStateChange,
-      builder: (context, snapshot) {
-        final session =
-            Supabase.instance.client.auth.currentSession;
+    if (_isPasswordRecovery) {
+      return const ResetPasswordScreen();
+    }
 
-        if (session == null) {
-          return const AuthScreen();
-        }
+    final session =
+        Supabase.instance.client.auth.currentSession;
 
-        return const HomeShell();
-      },
-    );
+    if (session == null) {
+      return const AuthScreen();
+    }
+
+    return const HomeShell();
   }
 }
 
