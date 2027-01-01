@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'auth_screen.dart';
 import 'admin_screen.dart';
 import 'matches_screen.dart';
+import 'profile_screen.dart';
 import 'theme.dart';
 import 'wallet_screen.dart';
 
@@ -76,6 +77,7 @@ class _HomeShellState extends State<HomeShell> {
       const MatchesScreen(),
       const WalletScreen(),
       const AdminScreen(),
+      const ProfileScreen(),
     ];
 
     return Scaffold(
@@ -102,6 +104,11 @@ class _HomeShellState extends State<HomeShell> {
             icon: Icon(Icons.admin_panel_settings_outlined),
             selectedIcon: Icon(Icons.admin_panel_settings),
             label: 'Admin',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
       ),
