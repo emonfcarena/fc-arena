@@ -76,7 +76,11 @@ class _AuthScreenState extends State<AuthScreen> {
     setState(() => _isLoading = true);
 
     try {
-      await _supabase.auth.resetPasswordForEmail(email);
+      await _supabase.auth.resetPasswordForEmail(
+        email,
+        redirectTo: 'fcarena://reset-callback/',
+      );
+
       _showMessage(
         'Password reset link পাঠানো হয়েছে। Gmail Inbox দেখুন।',
       );
@@ -174,7 +178,6 @@ class _AuthScreenState extends State<AuthScreen> {
                     ),
                   ),
                 ),
-
                 if (_isLogin)
                   Align(
                     alignment: Alignment.centerRight,
@@ -189,7 +192,6 @@ class _AuthScreenState extends State<AuthScreen> {
                       ),
                     ),
                   ),
-
                 const SizedBox(height: 18),
                 SizedBox(
                   width: double.infinity,
