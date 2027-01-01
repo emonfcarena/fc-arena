@@ -1,3 +1,4 @@
+
 name: fc_arena
 description: Mobile-first esports tournament app
 publish_to: "none"
@@ -13,6 +14,7 @@ dependencies:
 
   intl: any
   supabase_flutter: ^2.8.4
+  app_links: ^6.4.0
 
 dev_dependencies:
   flutter_test:
